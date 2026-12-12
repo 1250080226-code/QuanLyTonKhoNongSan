@@ -1,0 +1,16 @@
+{
+  "description": "Lịch minh họa cho dữ liệu demo; không phải lịch thu hoạch thực tế.",
+  "products": [
+    { "code": "DEMO_SP001", "seasonMode": "YEAR_ROUND", "seasonMonths": [] },
+    { "code": "DEMO_SP002", "seasonMode": "YEAR_ROUND", "seasonMonths": [] },
+    { "code": "DEMO_SP003", "seasonMode": "MONTHLY", "seasonMonths": [1, 10, 11, 12] },
+    { "code": "DEMO_SP004", "seasonMode": "MONTHLY", "seasonMonths": [2, 3, 4] },
+    { "code": "DEMO_SP005", "seasonMode": "MONTHLY", "seasonMonths": [2, 3, 4, 5] },
+    { "code": "DEMO_SP006", "seasonMode": "MONTHLY", "seasonMonths": [3, 4, 5, 6] },
+    { "code": "DEMO_SP007", "seasonMode": "MONTHLY", "seasonMonths": [5, 6, 7, 8, 9, 10] },
+    { "code": "DEMO_SP008", "seasonMode": "YEAR_ROUND", "seasonMonths": [] },
+    { "code": "DEMO_SP009", "seasonMode": "MONTHLY", "seasonMonths": [5, 6, 7, 8, 9] },
+    { "code": "DEMO_SP010", "seasonMode": "MONTHLY", "seasonMonths": [9, 10, 11, 12] }
+  ],
+  "seasonNote": "Dữ liệu mẫu minh họa. Cần xác nhận lịch thực tế theo vùng trồng, nhà cung cấp và thời tiết."
+}

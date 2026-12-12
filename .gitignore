@@ -1,0 +1,21 @@
+.verification/
+.playwright-mcp/
+.tools/
+.env
+.env.*
+!.env.example
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Thêm khi dọn để nộp GitHub (12/12/2026)
+.claude/
+.vite/
+.vscode/
+.github/modernize/
+.docx_work/
+*.bak
+*.log
+~$*
+frontend/.vite/
+

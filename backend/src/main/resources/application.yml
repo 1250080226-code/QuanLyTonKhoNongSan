@@ -1,0 +1,56 @@
+server:
+  address: ${INVENTORY_BIND_ADDRESS:127.0.0.1}
+  port: ${INVENTORY_PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+spring:
+  application:
+    name: nongsan-inventory
+  datasource:
+    url: ${INVENTORY_JDBC_URL}
+    username: ${INVENTORY_DB_USERNAME:}
+    password: ${INVENTORY_DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    group: true
+    table: lich_su_cap_nhat_csdl
+    clean-disabled: true
+    baseline-on-migrate: false
+    default-schema: dbo
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      accept-float-as-int: false
+app:
+  public-contact:
+    organization: ${INVENTORY_PUBLIC_ORGANIZATION:Nông Sản}
+    phone: ${INVENTORY_PUBLIC_PHONE:}
+    email: ${INVENTORY_PUBLIC_EMAIL:}
+    address: ${INVENTORY_PUBLIC_ADDRESS:}
+  exports:
+    max-rows: ${INVENTORY_EXPORT_MAX_ROWS:5000}
+  jwt:
+    secret-base64: ${INVENTORY_JWT_SECRET_BASE64}
+    issuer: nongsan-inventory
+    audience: nongsan-web
+    ttl-seconds: 900
+  cors:
+    allowed-origins: ${INVENTORY_CORS_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  login:
+    max-attempts: 10
+  bootstrap:
+    enabled: ${INVENTORY_BOOTSTRAP_ENABLED:false}
+    username: ${INVENTORY_ADMIN_USERNAME:}
+    password: ${INVENTORY_ADMIN_PASSWORD:}

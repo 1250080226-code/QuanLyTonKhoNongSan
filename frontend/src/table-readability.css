@@ -1,0 +1,57 @@
+.record-code { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; min-width: 0; min-height: 44px; padding: 4px 6px; margin-left: -6px; border: 1px solid transparent; border-radius: 5px; color: #3f3f46; background: transparent; cursor: pointer; text-align: left; vertical-align: middle; }
+.record-code code { display: flex; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; }
+.record-code-prefix { min-width: 0; overflow: hidden; }
+.record-code-suffix { flex-shrink: 0; }
+.record-code svg { flex-shrink: 0; color: var(--muted); }
+.record-code:hover { color: var(--green); background: #ecfdf5; border-color: #a7f3d0; }
+.record-code:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.record-code-dialog { max-width: 560px; }
+.record-code-label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 8px; }
+.record-code-full { display: block; width: 100%; resize: vertical; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.readable-table-wrap { container: readable / inline-size; min-width: 0; }
+.inventory-app .readable-table, .app-dialog .readable-table { table-layout: fixed; width: 100%; min-width: 0; }
+.inventory-app .readable-table th, .inventory-app .readable-table td, .app-dialog .readable-table th, .app-dialog .readable-table td { padding: 12px; min-width: 0; max-width: none; overflow-wrap: anywhere; vertical-align: middle; }
+.readable-table th { line-height: 1.5; white-space: normal; }
+.readable-table small { display: block; margin-top: 4px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+.readable-table .product-summary { min-width: 0; gap: 10px; margin: 0; }
+.readable-table .product-summary > span:last-child { min-width: 0; }
+.readable-table .product-summary strong { font-size: 13px; line-height: 1.5; }
+.readable-table .product-image { width: 38px; height: 38px; flex-basis: 38px; }
+.readable-table .table-number { font-variant-numeric: tabular-nums; text-align: right; }
+.readable-table .table-number strong { font-weight: 600; }
+.readable-table .table-actions { white-space: normal; }
+.readable-table .table-actions .button { min-height: 44px; padding: 7px 10px; }
+.table-cell-stack { display: flex; align-items: flex-start; flex-direction: column; gap: 5px; }
+.table-sub-label { color: var(--muted); font-size: 12px; font-weight: 400; }
+.readable-table .table-code-column { width: 29%; }
+.readable-table .table-actions-column { width: 15%; }
+.readable-table .table-product-column { width: 25%; }
+.readable-table .table-lot-column { width: 23%; }
+.readable-table .table-quantity-column { width: 18%; }
+.readable-table .table-condition-column { width: 18%; }
+.readable-table .table-value-column { width: 16%; }
+.readable-table .quality-badge { max-width: 100%; white-space: normal; }
+.inventory-app .lots-table .record-code { display: flex; }
+.lot-list .lot-actions { gap: 4px; }
+.lot-list .lot-actions .button { min-height: 44px; padding-block: 6px; }
+.report-subdetails { margin-top: 5px; color: var(--muted); font-size: 12px; }
+.report-subdetails summary { cursor: pointer; color: var(--green); min-height: 28px; padding-block: 4px; }
+@container readable (max-width: 899px) {
+  .inventory-app .readable-table, .app-dialog .readable-table { display: block; }
+  .readable-table colgroup { display: none; }
+  .readable-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .readable-table tbody { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .readable-table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; background: #fff; }
+  .inventory-app .readable-table td, .app-dialog .readable-table td { display: block; width: auto; padding: 8px 0; border: 0; text-align: left; }
+  .readable-table td:first-child { grid-column: 1 / -1; border-bottom: 1px solid #f4f4f5; margin-bottom: 4px; }
+  .readable-table td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-bottom: 4px; }
+  .readable-table td.table-actions { grid-column: 1 / -1; padding-top: 10px; margin-top: 4px; border-top: 1px solid #f4f4f5; }
+  .readable-table td.table-actions::before { display: none; }
+  .readable-table .table-actions .button { width: 100%; min-height: 44px; }
+  .readable-table .table-actions > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+}
+@container readable (max-width: 359px) {
+  .readable-table tr { grid-template-columns: minmax(0, 1fr); }
+  .readable-table td { grid-column: 1 / -1; }
+  .readable-table .table-actions > div { grid-template-columns: minmax(0, 1fr); }
+}

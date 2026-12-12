@@ -1,0 +1,64 @@
+@tailwind components;
+@tailwind utilities;
+
+.executive-dashboard {
+  --dashboard-background: 48 33% 94%;
+  --dashboard-foreground: 139 26% 15%;
+  --dashboard-card: 0 0% 100%;
+  --dashboard-border: 86 18% 84%;
+  --dashboard-primary: 141 29% 25%;
+  --dashboard-muted: 80 24% 94%;
+  --dashboard-muted-foreground: 95 12% 34%;
+  --dashboard-accent: 86 26% 91%;
+  --dashboard-chart-in: #31583e;
+  --dashboard-chart-out: #956c28;
+  font-family: 'Inter Variable', Inter, 'Segoe UI', sans-serif;
+  color: hsl(var(--dashboard-foreground));
+  font-size: 14px;
+  line-height: 1.5;
+}
+.executive-dashboard :where(*) { border-style: solid; border-width: 0; }
+.executive-dashboard :where(h1, h2, h3, p) { margin: 0; }
+.executive-dashboard :where(button, input, select) { font: inherit; }
+.executive-dashboard :where(a) { text-decoration: none; }
+.executive-dashboard :focus-visible { outline: 2px solid #047857; outline-offset: 3px; }
+.executive-dashboard .recharts-surface:focus { outline: 2px solid #047857; outline-offset: 2px; }
+.executive-dashboard .product-image { width: 36px; height: 36px; border-color: #e4e4e7; border-radius: 8px; flex-shrink: 0; }
+.app-layout:has(.executive-dashboard) { background: #f5f3eb; }
+.app-layout:has(.executive-dashboard) .workspace-main { max-width: 1600px; padding: 28px 32px; }
+.app-layout:has(.executive-dashboard) .sidebar { padding: 24px 16px; border-color: #e4e4e7; }
+.app-layout:has(.executive-dashboard) .sidebar .brand { margin: 0 8px 32px; }
+.app-layout:has(.executive-dashboard) .sidebar nav { gap: 3px; }
+.app-layout:has(.executive-dashboard) .sidebar nav a { min-height: 40px; padding: 9px 12px; }
+.app-layout:has(.executive-dashboard) .sidebar nav a.active { background: #ecfdf5; color: #047857; }
+.app-layout:has(.executive-dashboard) .workspace-header { min-height: 68px; padding: 12px 32px; border-color: #e4e4e7; }
+.app-layout:has(.executive-dashboard) .workspace-footer { border-color: #e4e4e7; }
+@media (max-width: 767px) {
+  .app-layout:has(.executive-dashboard) .workspace-main { padding: 24px 16px; }
+  .app-layout:has(.executive-dashboard) .workspace-header { padding: 12px 16px; }
+  .app-layout:has(.executive-dashboard) .sidebar { padding: 16px 16px 0; }
+  .app-layout:has(.executive-dashboard) .sidebar .brand { margin: 0 0 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .executive-dashboard *, .executive-dashboard *::before, .executive-dashboard *::after { animation: none !important; transition: none !important; }
+}
+
+#root .executive-dashboard .dashboard-kicker { color:#52614e; font-family:ui-monospace,Consolas,monospace; letter-spacing:.7px; }
+#root .executive-dashboard .dashboard-heading { --dashboard-card:143 25% 20%; --dashboard-foreground:80 26% 94%; --dashboard-muted-foreground:96 17% 78%; --dashboard-border:98 16% 54%; --dashboard-muted:143 30% 24%; background:var(--brand-forest); color:var(--brand-paper); padding:24px; border-radius:10px; box-shadow:inset 3px 0 0 var(--brand-gold); }
+#root .executive-dashboard .dashboard-heading h1 { color:var(--brand-paper); }
+#root .executive-dashboard .dashboard-heading :where(button,a) { min-height:44px; }
+#root .executive-dashboard .dashboard-heading :focus-visible { outline:3px solid var(--brand-gold); outline-offset:3px; }
+.dashboard-heading .role-badge.dashboard-role { background:var(--brand-mist); border-color:#bccbb0; }
+#root .executive-dashboard .dashboard-heading .dashboard-primary-action { min-height:44px; color:var(--brand-forest); background:var(--brand-gold); border-color:var(--brand-gold); }
+#root .executive-dashboard .dashboard-heading .dashboard-primary-action:hover { background:#f0ddb4; border-color:#f0ddb4; }
+#root .executive-dashboard .dashboard-metric { position:relative; overflow:hidden; }
+.dashboard-metric::before { content:''; position:absolute; height:3px; inset:0 0 auto; background:#31583e; }
+.dashboard-metric:nth-child(2)::before { background:#829665; }
+.dashboard-metric:nth-child(3)::before { background:#956c28; }
+.dashboard-metric:nth-child(4)::before { background:#9e6034; }
+#root .executive-dashboard .dashboard-metric-label { font-size:13px; }
+.dashboard-metric-icon { display:inline-grid; place-items:center; width:32px; height:32px; flex-shrink:0; border-radius:7px; background:#eef2e7; color:#31583e; }
+.dashboard-in-marker { background:var(--dashboard-chart-in); }
+.dashboard-out-marker { border-color:var(--dashboard-chart-out); }
+#root .executive-dashboard select { border-color:var(--control-border); }
+@media(max-width:767px) { #root .executive-dashboard .dashboard-heading { padding:20px; } }

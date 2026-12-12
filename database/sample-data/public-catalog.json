@@ -1,0 +1,65 @@
+{
+  "description": "Nội dung minh họa cho 10 nông sản DEMO; quy cách và tiêu chí kiểm tra là dữ liệu mẫu phục vụ đồ án, không phải chứng nhận chất lượng thực tế.",
+  "products": [
+    {
+      "code": "DEMO_SP001",
+      "publicDescription": "Gạo ST25 thuộc nhóm lương thực. Sản phẩm mẫu giới thiệu quy cách đóng bao, tra cứu thông tin và giao nhận theo lô.",
+      "packagingSpecification": "Quy cách mẫu: túi 1 kg hoặc bao 5 kg, có nhãn sản phẩm và mã lô.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: hạt khô, không lẫn tạp chất nhìn thấy; bao bì sạch, nguyên vẹn và nhãn rõ ràng."
+    },
+    {
+      "code": "DEMO_SP002",
+      "publicDescription": "Gạo lứt là mặt hàng mẫu trong danh mục lương thực, dùng minh họa quản lý hàng khô và quy cách đóng gói theo khối lượng.",
+      "packagingSpecification": "Quy cách mẫu: túi kín 1 kg hoặc bao 5 kg; ghi rõ mã lô và khối lượng.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: hạt không có dấu hiệu ẩm mốc hoặc mùi lạ; túi, bao được đóng kín và không rách."
+    },
+    {
+      "code": "DEMO_SP003",
+      "publicDescription": "Cà phê nhân Robusta chưa rang. Sản phẩm mẫu cho hoạt động tiếp nhận, lưu kho và phân phối nguyên liệu theo từng lô.",
+      "packagingSpecification": "Quy cách mẫu: bao 25 kg có lớp lót và nhãn nhận diện lô hàng.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: hạt khô, không có dấu hiệu mốc; kiểm tra tạp chất, tình trạng bao và thông tin truy xuất lô."
+    },
+    {
+      "code": "DEMO_SP004",
+      "publicDescription": "Hạt điều thô là nguyên liệu mẫu thuộc nhóm hạt. Danh mục minh họa quy trình phân loại, đóng bao và giao nhận cho đối tác.",
+      "packagingSpecification": "Quy cách mẫu: bao 10 kg hoặc 25 kg, có nhãn nông sản và mã lô.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: không có dấu hiệu ẩm mốc; kiểm tra ngoại quan, tạp chất và độ nguyên vẹn của bao chứa."
+    },
+    {
+      "code": "DEMO_SP005",
+      "publicDescription": "Hồ tiêu đen dạng hạt thuộc nhóm nông sản khô. Sản phẩm mẫu phục vụ tra cứu quy cách và giới thiệu hàng hóa cho khách hàng, đối tác.",
+      "packagingSpecification": "Quy cách mẫu: túi 500 g hoặc bao 5 kg; đóng kín, có nhãn và mã lô.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: hạt khô, không có mùi lạ hoặc dấu hiệu mốc; bao bì kín và không lẫn tạp chất nhìn thấy."
+    },
+    {
+      "code": "DEMO_SP006",
+      "publicDescription": "Xoài cát Hòa Lộc thuộc nhóm trái cây. Sản phẩm mẫu minh họa phân loại theo ngoại quan, đóng thùng và giao nhận hàng tươi theo lô.",
+      "packagingSpecification": "Quy cách mẫu: thùng 5 kg có lớp đệm và khe thông thoáng, ghi mã lô bên ngoài.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: quả không có dấu hiệu thối hỏng hoặc dập nát rõ rệt; phân loại ngoại quan và kiểm tra thùng trước khi nhận."
+    },
+    {
+      "code": "DEMO_SP007",
+      "publicDescription": "Thanh long ruột đỏ là mặt hàng mẫu trong nhóm trái cây, dùng minh họa tra cứu sản phẩm, quy cách đóng thùng và bàn giao theo lô.",
+      "packagingSpecification": "Quy cách mẫu: thùng 5 kg có vách hoặc lớp đệm bảo vệ; nhãn ghi mã lô và khối lượng.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: quả không thối hỏng hoặc nứt vỡ rõ rệt; kiểm tra ngoại quan, tình trạng bao bì và thông tin lô."
+    },
+    {
+      "code": "DEMO_SP008",
+      "publicDescription": "Chuối già Nam Mỹ thuộc nhóm trái cây. Sản phẩm mẫu giới thiệu hoạt động phân loại, đóng gói và giao nhận nông sản tươi.",
+      "packagingSpecification": "Quy cách mẫu: thùng 10 kg có lót đệm; sắp xếp tránh chèn ép và ghi nhãn lô hàng.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: không có dấu hiệu thối hỏng hoặc dập nát rõ rệt; kiểm tra ngoại quan và độ nguyên vẹn của thùng."
+    },
+    {
+      "code": "DEMO_SP009",
+      "publicDescription": "Bắp ngọt là nông sản mẫu thuộc nhóm rau củ. Danh mục minh họa quy cách giao nhận theo khối lượng và tra cứu thông tin sản phẩm.",
+      "packagingSpecification": "Quy cách mẫu: sọt hoặc thùng 5 kg, có nhãn sản phẩm, khối lượng và mã lô.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: bắp không có dấu hiệu mốc hoặc thối hỏng; kiểm tra ngoại quan, vật chứa và nhãn nhận diện."
+    },
+    {
+      "code": "DEMO_SP010",
+      "publicDescription": "Khoai lang Nhật thuộc nhóm rau củ. Sản phẩm mẫu phục vụ giới thiệu quy cách, phân loại hàng hóa và quản lý giao nhận theo lô.",
+      "packagingSpecification": "Quy cách mẫu: thùng 5 kg hoặc sọt 10 kg thông thoáng; ghi rõ mã lô và khối lượng.",
+      "qualityStandard": "Tiêu chí mẫu khi giao nhận: củ không có dấu hiệu thối hỏng hoặc dập nát rõ rệt; kiểm tra ngoại quan và vật chứa trước khi nhập nhận."
+    }
+  ]
+}

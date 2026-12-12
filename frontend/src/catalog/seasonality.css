@@ -1,0 +1,35 @@
+.product-season { margin-top:16px; padding:14px 0 0; border-top:1px solid #d8ddce; font-size:12px; line-height:1.7; min-width:0; }
+.product-season-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.season-badge { display:inline-flex; align-items:center; gap:5px; border:1px solid transparent; border-radius:999px; padding:3px 9px; font-size:11px; font-weight:600; line-height:1.6; }
+.season-badge svg,.season-current svg { flex-shrink:0; }
+.season-badge--in_season { background:#e5f4e7; color:#205b32; border-color:#b9d9bf; }
+.season-badge--year_round { background:#e7f2ee; color:#20584a; border-color:#bfd6cc; }
+.season-badge--off_season { background:#fbf0d8; color:#775319; border-color:#e7d2a2; }
+.season-badge--unspecified { background:#f1f2ed; color:#596252; border-color:#d5dacd; }
+.season-current { display:inline-flex; gap:5px; align-items:center; font-size:11px; color:#5c6858; }
+.season-schedule { margin:9px 0 0 !important; color:#41543f; overflow-wrap:anywhere; }
+.season-note { margin-top:7px !important; color:#52614e; white-space:pre-wrap; overflow-wrap:anywhere; }
+.season-calendar { padding:0; margin:14px 0 6px; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px; list-style:none; }
+.season-calendar li { min-height:36px; display:grid; place-items:center; border:1px solid #d5dacd; background:#f8f9f5; border-radius:5px; color:#68705f; }
+.season-calendar .season-month--active { color:#205b32; background:#e5f4e7; border-color:#b9d9bf; font-weight:600; }
+.season-calendar .season-month--current { outline:2px solid #314f37; outline-offset:1px; }
+.season-legend { margin-top:10px !important; font-size:11px; color:#52614e; }
+.season-disclaimer { margin-top:12px !important; font-size:11px; color:#5b6653; line-height:1.75; }
+.product-season--compact { border:0; padding:0; margin-top:8px; }
+.product-season--compact .season-current { display:none; }
+.season-fields { grid-column:1/-1; padding:20px; border:1px solid #d5dacd; border-radius:8px; background:#fafbf7; display:grid; gap:16px; }
+.season-fields h3 { display:flex; align-items:center; gap:8px; margin:0; font-size:16px; }
+.season-fields > .form-hint { margin:0; }
+.season-month-options { margin:0; padding:0; border:0; min-width:0; }
+.season-month-options legend { font-weight:600; font-size:13px; padding-bottom:10px; }
+.season-month-options > div { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; }
+.season-month-choice { display:flex; position:relative; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:8px; border:1px solid #cbd4c5; border-radius:6px; background:white; cursor:pointer; }
+.season-month-choice:has(input:checked) { background:#e5f4e7; border-color:#6e9473; color:#205b32; }
+.season-month-choice:focus-within { outline:2px solid #314f37; outline-offset:2px; }
+.season-month-choice input { width:16px !important; height:16px !important; padding:0 !important; margin:0; accent-color:#205b32; }
+.season-month-choice span { font-size:13px; font-weight:500; }
+.season-preview { padding:16px; background:#fff; border:1px solid #d8ddce; border-radius:6px; }
+.season-preview > span { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.8px; color:#52614e; }
+.season-preview .product-season { border:0; padding:0; margin-top:12px; }
+.public-season-context { font-size:12px; color:#52614e; margin:-12px 0 22px !important; }
+@media(max-width:479px) { .season-fields { padding:14px; } .season-month-options > div { grid-template-columns:repeat(3,minmax(0,1fr)); } .season-month-choice { gap:5px; } }

@@ -1,0 +1,173 @@
+/*
+ * Lớp chuẩn hóa giao diện khu quản trị (nạp SAU CÙNG trong main.jsx).
+ * Giữ tông xanh rêu / nền giấy hiện có; chỉ thống nhất kích thước, khoảng cách, chữ, bảng, nút, nhãn.
+ * Phạm vi: .inventory-app (khung quản trị) và .app-dialog (hộp thoại). Không áp cho trang công khai/đăng nhập.
+ * Muốn bỏ toàn bộ lớp này: xóa dòng import './ui-polish.css' trong main.jsx.
+ */
+:root {
+  --ui-ink: #1c3023;
+  --ui-muted: #5b6a57;
+  --ui-line: #dde3d5;
+  --ui-line-strong: #c3ccba;
+  --ui-paper: #f5f3eb;
+  --ui-surface: #ffffff;
+  --ui-surface-soft: #f7f8f2;
+  --ui-green: #31583e;
+  --ui-green-strong: #244530;
+  --ui-green-tint: #eaf1e4;
+  --ui-danger: #b42318;
+  --ui-danger-tint: #fef3f2;
+  --ui-warn: #93520d;
+  --ui-warn-tint: #fffaeb;
+  --ui-radius-sm: 8px;
+  --ui-radius-md: 12px;
+  --ui-shadow-sm: 0 1px 2px rgb(28 48 35 / .05);
+  --ui-shadow-md: 0 4px 16px rgb(28 48 35 / .08);
+  --ui-control-h: 40px;
+}
+
+/* ---------- Tiêu điểm: tiêu đề nhận focus để hỗ trợ trình đọc màn hình, nhưng không vẽ khung đậm ---------- */
+.inventory-app :is(h1, h2, h3, h4)[tabindex="-1"]:focus,
+.inventory-app :is(h1, h2, h3, h4)[tabindex="-1"]:focus-visible,
+.app-dialog :is(h1, h2, h3, h4, ul, ol, dl)[tabindex="-1"]:focus,
+.app-dialog :is(h1, h2, h3, h4, ul, ol, dl)[tabindex="-1"]:focus-visible { outline: none; box-shadow: none; }
+.app-dialog .dialog-heading .icon-button:focus:not(:focus-visible) { outline: none; }
+
+/* ---------- Nền và chữ ---------- */
+.app-layout.inventory-app { background: var(--ui-paper); color: var(--ui-ink); }
+.inventory-app .workspace-content, .inventory-app main { font-variant-numeric: tabular-nums; }
+
+/* ---------- Đầu trang ---------- */
+.inventory-app .page-heading { align-items: flex-end; gap: 16px 24px; margin-bottom: 20px; flex-wrap: wrap; }
+.inventory-app .page-heading > div:first-child { min-width: min(100%, 420px); flex: 1 1 420px; }
+.inventory-app .page-heading .eyebrow { color: var(--ui-green); font-size: 11px; letter-spacing: 1.4px; margin-bottom: 6px; }
+.inventory-app .page-heading h1 { font-size: 26px; line-height: 1.2; letter-spacing: -.5px; margin-bottom: 6px; color: var(--ui-ink); }
+.inventory-app .page-heading p { color: var(--ui-muted); font-size: 13.5px; line-height: 1.55; max-width: 78ch; }
+.inventory-app .page-heading > .button, .inventory-app .page-heading > div:last-child:not(:first-child) { flex: 0 0 auto; }
+
+/* ---------- Chọn kho: thanh gọn một hàng ---------- */
+.inventory-app .operation-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 16px; }
+.inventory-app .operation-toolbar .field { display: flex; align-items: center; gap: 10px; margin: 0; max-width: 420px; flex: 0 1 420px; }
+.inventory-app .operation-toolbar .field label { margin: 0; white-space: nowrap; color: var(--ui-muted); font-weight: 600; }
+.inventory-app .operation-toolbar .field select { min-height: 38px; padding-block: 6px; font-weight: 600; background-color: var(--ui-surface); }
+
+/* ---------- Nút ---------- */
+.inventory-app .button, .app-dialog .button { min-height: var(--ui-control-h); padding: 8px 16px; border-radius: var(--ui-radius-sm); font-size: 13px; font-weight: 600; letter-spacing: .1px; }
+.inventory-app .button-primary, .app-dialog .button-primary { background: var(--ui-green); box-shadow: 0 1px 2px rgb(36 69 48 / .25); }
+.inventory-app .button-primary:hover:not(:disabled), .app-dialog .button-primary:hover:not(:disabled) { background: var(--ui-green-strong); }
+.inventory-app .button-secondary, .app-dialog .button-secondary { border-color: var(--ui-line-strong); color: var(--ui-ink); }
+.inventory-app .button-secondary:hover:not(:disabled), .app-dialog .button-secondary:hover:not(:disabled) { background: var(--ui-green-tint); border-color: var(--ui-green); }
+.inventory-app .button-quiet, .app-dialog .button-quiet { color: var(--ui-green); font-weight: 600; }
+.inventory-app .button-quiet:hover:not(:disabled), .app-dialog .button-quiet:hover:not(:disabled) { background: var(--ui-green-tint); color: var(--ui-green-strong); }
+.inventory-app .button:disabled, .app-dialog .button:disabled { opacity: .55; cursor: not-allowed; box-shadow: none; }
+/* Nút trong bảng: nhỏ gọn, không chiếm chiều cao dòng */
+.inventory-app .data-table .button, .app-dialog .data-table .button { min-height: 32px; padding: 5px 12px; font-size: 12.5px; }
+
+/* ---------- Ô nhập ---------- */
+.inventory-app .field, .app-dialog .field { margin-bottom: 16px; }
+.inventory-app .field label, .app-dialog .field label { color: var(--ui-ink); font-size: 12.5px; }
+.inventory-app .field input, .inventory-app .field select, .inventory-app .field textarea,
+.app-dialog .field input, .app-dialog .field select, .app-dialog .field textarea { min-height: var(--ui-control-h); border-color: var(--ui-line-strong); border-radius: var(--ui-radius-sm); font-size: 14px; padding: 8px 12px; background-color: var(--ui-surface); }
+.inventory-app .field textarea, .app-dialog .field textarea { min-height: 72px; }
+.inventory-app .field input:hover, .inventory-app .field select:hover, .app-dialog .field input:hover, .app-dialog .field select:hover { border-color: #9fac98; }
+.inventory-app .field small, .app-dialog .field small { font-size: 12px; margin-top: 6px; }
+
+/* ---------- Khung (panel) ---------- */
+.inventory-app .panel, .app-dialog .panel { border-color: var(--ui-line); border-radius: var(--ui-radius-md); box-shadow: var(--ui-shadow-sm); background: var(--ui-surface); }
+.inventory-app .panel + .panel, .inventory-app .panel + section, .inventory-app section + .panel { margin-top: 16px; }
+.inventory-app .panel-heading, .app-dialog .panel-heading { padding: 14px 20px; background: var(--ui-surface); }
+.inventory-app .panel-heading h2, .app-dialog .panel-heading h2 { font-size: 15px; font-weight: 650; color: var(--ui-ink); }
+
+/* ---------- Bảng ---------- */
+.inventory-app .data-table, .app-dialog .data-table { font-size: 13.5px; }
+.inventory-app .data-table thead th, .app-dialog .data-table thead th { background: var(--ui-surface-soft); color: var(--ui-muted); font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .5px; padding: 10px 16px; border-bottom: 1px solid var(--ui-line); }
+.inventory-app .data-table td, .app-dialog .data-table td { padding: 12px 16px; border-color: var(--ui-line); vertical-align: middle; }
+.inventory-app .data-table tbody tr, .app-dialog .data-table tbody tr { transition: background-color .12s; }
+.inventory-app .data-table tbody tr:hover, .app-dialog .data-table tbody tr:hover { background: #f8faf4; }
+.inventory-app .data-table td small, .app-dialog .data-table td small { color: var(--ui-muted); }
+/* Dòng bấm được để mở chi tiết */
+.inventory-app .data-table tr.is-clickable { cursor: pointer; }
+.inventory-app .data-table tr.is-clickable:hover td:first-child { box-shadow: inset 3px 0 0 var(--ui-green); }
+
+/* ---------- Phân trang ---------- */
+.inventory-app .pagination { padding: 10px 16px; font-size: 12.5px; color: var(--ui-muted); background: var(--ui-surface); }
+.inventory-app .pagination .button { min-height: 32px; padding: 4px 12px; }
+
+/* ---------- Nhãn trạng thái: bo tròn, đồng bộ cỡ ---------- */
+.inventory-app :is(.quality-badge, .expiry-tag, .document-status, .status-pill),
+.app-dialog :is(.quality-badge, .expiry-tag, .document-status, .status-pill) { border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+.inventory-app .expiry-tag.is-expired, .app-dialog .expiry-tag.is-expired { color: #5f6b5b; background: #f1f2ee; border-color: #d9ddd3; }
+
+/* ---------- Thông báo ---------- */
+.inventory-app :is(.notice, .error-message), .app-dialog :is(.notice, .error-message) { border-radius: var(--ui-radius-sm); padding: 10px 14px 10px 40px; position: relative; font-size: 13.5px; }
+.inventory-app .notice::before, .app-dialog .notice::before { content: '✓'; position: absolute; left: 14px; top: 9px; font-weight: 700; color: var(--ui-green); }
+.inventory-app .error-message::before, .app-dialog .error-message::before { content: '!'; position: absolute; left: 12px; top: 9px; width: 18px; height: 18px; border-radius: 50%; background: var(--ui-danger); color: #fff; font-size: 12px; font-weight: 700; line-height: 18px; text-align: center; }
+.inventory-app .error-message, .app-dialog .error-message { color: var(--ui-danger); background: var(--ui-danger-tint); border-color: #fecdca; }
+/* Lỗi nhỏ trong ô/thẻ: không chèn biểu tượng */
+.inventory-app :is(small, span).error-message, .app-dialog :is(small, span).error-message { padding: 0; background: none; border: 0; }
+.inventory-app :is(small, span).error-message::before, .app-dialog :is(small, span).error-message::before { content: none; }
+.inventory-app .form-hint, .app-dialog .form-hint { color: var(--ui-muted); font-size: 12.5px; line-height: 1.55; }
+
+/* ---------- Trạng thái trống / đang tải ---------- */
+.inventory-app .empty-state { padding: 40px 24px; }
+.inventory-app .empty-state h3 { font-size: 15px; color: var(--ui-ink); }
+.inventory-app .loading-state { padding: 32px; text-align: center; color: var(--ui-muted); }
+
+/* ---------- Bộ lọc ---------- */
+.inventory-app .filter-grid { gap: 12px; padding: 14px 16px; margin-bottom: 16px; background: var(--ui-surface); border: 1px solid var(--ui-line); border-radius: var(--ui-radius-md); box-shadow: var(--ui-shadow-sm); }
+.inventory-app .filter-grid > .field { margin-bottom: 0; }
+.inventory-app .filter-grid > .button { align-self: end; }
+
+/* ---------- Hộp thoại ---------- */
+.app-dialog { border-radius: 16px; box-shadow: 0 24px 64px rgb(16 40 29 / .22); }
+.app-dialog .dialog-heading { padding: 18px 24px; border-bottom: 1px solid var(--ui-line); }
+.app-dialog .dialog-heading h2 { font-size: 18px; font-weight: 650; color: var(--ui-ink); }
+.app-dialog .dialog-heading p { color: var(--ui-muted); font-size: 13px; }
+.app-dialog .form-actions { gap: 8px; }
+
+/* ---------- Thanh nhóm nút dạng tab (báo cáo, tồn kho, kiểm tra chất lượng) ---------- */
+.inventory-app .quality-tabs, .inventory-app .operation-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; background: #ebeee4; border-radius: 10px; margin: 0 0 16px; }
+.inventory-app :is(.quality-tabs, .operation-tabs) .button { min-height: 34px; border: 0; box-shadow: none; background: transparent; color: var(--ui-muted); }
+.inventory-app :is(.quality-tabs, .operation-tabs) .button:hover:not(:disabled) { background: rgb(255 255 255 / .6); color: var(--ui-ink); }
+.inventory-app :is(.quality-tabs, .operation-tabs) .button[aria-selected="true"],
+.inventory-app :is(.quality-tabs, .operation-tabs) .button[aria-pressed="true"],
+.inventory-app :is(.quality-tabs, .operation-tabs) .button.button-primary { background: var(--ui-surface); color: var(--ui-green-strong); box-shadow: var(--ui-shadow-sm); }
+
+/* ---------- Điện thoại ---------- */
+@media (max-width: 720px) {
+  .inventory-app .page-heading { align-items: stretch; flex-direction: column; gap: 12px; }
+  .inventory-app .page-heading > div:first-child { flex: 0 0 auto; min-width: 0; }
+  .inventory-app .page-heading h1 { font-size: 22px; }
+  .inventory-app .page-heading > .button { width: 100%; }
+  .inventory-app .operation-toolbar .field { flex-direction: column; align-items: stretch; gap: 4px; max-width: none; flex-basis: 100%; }
+  .inventory-app .filter-grid { padding: 12px; }
+  .inventory-app .filter-grid > .button { width: 100%; }
+  .inventory-app :is(.quality-tabs, .operation-tabs) { display: flex; overflow-x: auto; flex-wrap: nowrap; max-width: 100%; }
+  .inventory-app :is(.quality-tabs, .operation-tabs) .button { white-space: nowrap; }
+  .app-dialog .dialog-heading { padding: 14px 16px; }
+}
+
+/* ---------- Tổng quan ---------- */
+/* Breadcrumb thứ hai trùng với thanh đầu trang: ẩn trên giao diện (vẫn còn breadcrumb ở header). */
+#root .executive-dashboard .dashboard-kicker { display: none; }
+/* Tiêu đề nhận focus khi chuyển trang: không vẽ khung vàng. */
+#root .inventory-app .executive-dashboard .dashboard-heading h1[tabindex="-1"]:focus,
+#root .inventory-app .executive-dashboard .dashboard-heading h1[tabindex="-1"]:focus-visible { outline: none; }
+/* Số lớn trong thẻ chỉ số: co chữ theo độ rộng, không ngắt giữa chữ số. */
+#root .inventory-app .dashboard-metric strong { font-size: clamp(17px, 1.45vw, 24px); overflow-wrap: normal; word-break: keep-all; white-space: nowrap; }
+#root .executive-dashboard > .dashboard-heading { margin-top: 0; }
+
+/* ---------- Form: hướng dẫn nhập số chỉ hiện khi đang nhập hoặc nhập sai (vẫn đọc được qua aria-describedby) ---------- */
+.inventory-app .field small[id$="-hint"], .app-dialog .field small[id$="-hint"] { display: none; }
+.inventory-app .field:focus-within small[id$="-hint"], .app-dialog .field:focus-within small[id$="-hint"],
+.inventory-app .field:has(input:user-invalid) small[id$="-hint"], .app-dialog .field:has(input:user-invalid) small[id$="-hint"] { display: block; }
+.app-dialog .field:has(input:user-invalid) input { border-color: var(--ui-danger); }
+/* Dòng nhập/xuất trong form: khung nhẹ, tiêu đề dòng rõ */
+.app-dialog .operation-line, .app-dialog .request-line { border: 1px solid var(--ui-line); border-radius: var(--ui-radius-md); background: var(--ui-surface-soft); padding: 14px 16px 4px; margin-bottom: 12px; }
+.app-dialog .operation-line > legend, .app-dialog .request-line > legend { font-size: 12.5px; font-weight: 700; color: var(--ui-green); padding: 0 6px; }
+
+/* ---------- Bảng lô hàng (7 cột): khoảng đệm hẹp hơn để cột thao tác không sát mép ---------- */
+.inventory-app .lots-table th, .inventory-app .lots-table td { padding-inline: 10px; }
+.inventory-app .lots-table th:first-child, .inventory-app .lots-table td:first-child { padding-left: 16px; }
+.inventory-app .lots-table th:last-child, .inventory-app .lots-table td:last-child { padding-right: 16px; }
+.inventory-app .lots-table .lot-actions { flex-wrap: wrap; justify-content: flex-start; gap: 6px; }
